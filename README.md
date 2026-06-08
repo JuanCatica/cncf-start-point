@@ -46,6 +46,21 @@ Si todo está bien, verás **No issues found!**. Si algo falla, el script indica
 
 ---
 
+## Keycloak
+
+| Repositorio | Enfoque |
+|------------------|---------|
+| `cncf-keycloak-01-conceptos-y-arquitectura` | OIDC/OAuth2, realms, clients, roles, flujos de autenticación |
+| `cncf-keycloak-02-instalacion-k8s` | Helm/operator, perfiles, health checks, addons básicos |
+| `cncf-keycloak-03-realms-usuarios-clients` | Realm, usuarios/grupos, clients confidenciales vs públicos |
+| `cncf-keycloak-04-seguridad-aplicaciones-oidc` | Integrar apps web/API con OIDC (redirect URIs, scopes, PKCE) |
+| `cncf-keycloak-05-tokens-y-sessions` | JWT, refresh tokens, revocación, gestión de sesiones |
+| `cncf-keycloak-06-identity-broker-y-federacion` | IdP externo (Google, LDAP, SAML) como identity broker |
+| `cncf-keycloak-07-authorization-services` | Recursos, scopes, políticas y permisos (UMA a alto nivel) |
+| `cncf-keycloak-08-temas-y-operacion` | Themes, export/import, backup, troubleshooting y HA (intro) |
+
+---
+
 ## Gateway API
 
 | Repositorio | Enfoque |
@@ -89,6 +104,21 @@ Si todo está bien, verás **No issues found!**. Si algo falla, el script indica
 
 ---
 
+## Spring Cloud Gateway
+
+| Repositorio | Enfoque |
+|------------------|---------|
+| `cncf-springcloudgateway-01-conceptos-y-arquitectura` | Gateway reactivo (WebFlux), rutas, filtros, encaje en Spring Cloud |
+| `cncf-springcloudgateway-02-proyecto-y-rutas-basicas` | Spring Boot, dependencias, `RouteLocator`, predicates y URIs |
+| `cncf-springcloudgateway-03-load-balancing-y-discovery` | `lb://`, integración con Eureka/Consul/K8s Service (según caso) |
+| `cncf-springcloudgateway-04-filtros-globales-y-custom` | Filtros built-in, orden de ejecución, filtros propios (GatewayFilter) |
+| `cncf-springcloudgateway-05-seguridad-oauth2-oidc` | Resource Server, JWT con Keycloak/OIDC, rutas públicas vs protegidas |
+| `cncf-springcloudgateway-06-resiliencia-y-limites` | Circuit breaker, retries, timeouts, rate limiting (Resilience4j) |
+| `cncf-springcloudgateway-07-observabilidad` | Actuator, Micrometer, métricas, trazas distribuidas (OpenTelemetry) |
+| `cncf-springcloudgateway-08-kubernetes-y-gitops` | Imagen, Deployment/Service, health probes, despliegue con Argo CD |
+
+---
+
 ## Argo CD
 
 | Repositorio | Enfoque |
@@ -100,6 +130,20 @@ Si todo está bien, verás **No issues found!**. Si algo falla, el script indica
 | `cncf-argocd-05-rbac-argocd` | Políticas en Argo CD, proyectos y restricciones |
 | `cncf-argocd-06-secret-management` | Patrones con Sealed Secrets / External Secrets / SOPS |
 | `cncf-argocd-07-patterns-app-of-apps` | App of Apps, bootstrap del cluster |
+
+---
+
+## Kyverno
+
+| Repositorio | Enfoque |
+|------------------|---------|
+| `cncf-kyverno-01-conceptos-y-instalacion` | Admission vs background, CRDs, instalación con Helm |
+| `cncf-kyverno-02-validate-policies` | Reglas de validación, `validationFailureAction` (Enforce/Audit) |
+| `cncf-kyverno-03-mutate-policies` | Mutación en admission, patches JSON, defaults en recursos |
+| `cncf-kyverno-04-generate-policies` | Generar ConfigMaps, NetworkPolicies u otros recursos derivados |
+| `cncf-kyverno-05-image-verification` | Políticas de imágenes (digest, registries, cosign/Sigstore) |
+| `cncf-kyverno-06-exceptions-y-reporting` | PolicyExceptions, PolicyReports, visibilidad de incumplimientos |
+| `cncf-kyverno-07-patrones-gitops-y-argocd` | Orden de apply, sync waves, encaje con Argo CD y CI |
 
 ---
 
@@ -130,6 +174,6 @@ Si todo está bien, verás **No issues found!**. Si algo falla, el script indica
 
 ## Notas de convención
 
-- Un solo identificador de tópico por carpeta: `kubernetes`, `helm`, `gatewayapi`, `istio`, `kong`, `argocd`, `karpenter`, `crossplane`.
+- Un solo identificador de tópico por carpeta: `kubernetes`, `helm`, `keycloak`, `gatewayapi`, `istio`, `kong`, `springcloudgateway`, `argocd`, `kyverno`, `karpenter`, `crossplane`.
 - Evita versiones en el nombre de la carpeta; documenta Istio/Kong/Helm/etc. dentro del README de cada guía.
-- Referencias útiles: [Istio](https://istio.io/latest/docs/), [Gateway API](https://gateway-api.sigs.k8s.io/), [Kong Gateway](https://developer.konghq.com/index/gateway/), [Helm](https://helm.sh/docs/), [Argo CD](https://argo-cd.readthedocs.io/), [Karpenter](https://karpenter.sh/docs/), [Crossplane](https://docs.crossplane.io/latest/).
+- Referencias útiles: [Istio](https://istio.io/latest/docs/), [Gateway API](https://gateway-api.sigs.k8s.io/), [Kong Gateway](https://developer.konghq.com/index/gateway/), [Spring Cloud Gateway](https://docs.spring.io/spring-cloud-gateway/reference/), [Helm](https://helm.sh/docs/), [Argo CD](https://argo-cd.readthedocs.io/), [Karpenter](https://karpenter.sh/docs/), [Crossplane](https://docs.crossplane.io/latest/), [Keycloak](https://www.keycloak.org/documentation), [Kyverno](https://kyverno.io/docs/).
